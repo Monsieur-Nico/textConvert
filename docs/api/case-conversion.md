@@ -1,6 +1,6 @@
 # Case Conversion
 
-`camelCase`, `pascalCase`, `snakeCase`, `kebabCase`, `slugify`, `capitalize`, `titleCase`.
+`camelCase`, `pascalCase`, `snakeCase`, `kebabCase`, `constantCase`, `slugify`, `capitalize`, `titleCase`.
 
 ---
 
@@ -10,6 +10,7 @@
 - [pascalCase](#pascalcase)
 - [snakeCase](#snakecase)
 - [kebabCase](#kebabcase)
+- [constantCase](#constantcase)
 - [slugify](#slugify)
 - [capitalize](#capitalize)
 - [titleCase](#titlecase)
@@ -18,7 +19,7 @@
 
 ## camelCase
 
-Converts a string to camelCase. Words are split on any run of non-letter characters (spaces, punctuation, digits), so `camelCase` and `pascalCase` treat digits as word boundaries rather than part of a word — see `snakeCase`/`kebabCase` below for the (different) splitting rule those two use.
+Converts a string to camelCase. Words are split on any run of non-letter characters (spaces, punctuation, digits). See [snakeCase](#snakecase) for the splitting rule shared by `snakeCase`, `kebabCase`, and `constantCase`.
 
 **Parameters:**
 
@@ -127,6 +128,35 @@ kebabCase('HelloWorld'); // 'hello-world'
 
 - Returns an error message for empty or non-string input.
 - Same consecutive/leading/trailing-delimiter and casing-split behavior as `snakeCase`.
+
+---
+
+## constantCase
+
+Converts text to CONSTANT_CASE (also called SCREAMING_SNAKE_CASE). It splits words like [snakeCase](#snakecase), uppercases each word, and joins them with underscores.
+
+**Parameters**
+
+- `text: string` — The input string.
+
+**Returns**
+
+- `string` — The CONSTANT_CASE string.
+
+**Example**
+
+```js
+import { constantCase } from 'textconvert';
+
+constantCase('hello world'); // 'HELLO_WORLD'
+constantCase('helloWorld'); // 'HELLO_WORLD'
+```
+
+**Edge Cases**
+
+- Empty or non-string input returns `'Please provide a valid input text'`.
+- With only ASCII letters, each uppercase letter starts a word (`'HTTPServer'` → `'H_T_T_P_SERVER'`).
+- If any other characters appear, only those characters split words (`'apiKey2name'` → `'APIKEY_NAME'`). Repeated, leading, and trailing separators are ignored. Input made entirely of separators returns `''`.
 
 ---
 

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   camelCase,
   capitalize,
+  constantCase,
   kebabCase,
   pascalCase,
   snakeCase,
@@ -111,6 +112,9 @@ describe('#SnakeCase', () => {
   it("should return hello_world for 'hello .World'", () => {
     expect(snakeCase('hello .World')).toBe('hello_world');
   });
+  it('only lowercases the first letter of each delimited word', () => {
+    expect(snakeCase('ApiKey-Name')).toBe('apiKey_name');
+  });
   it("should return 'Please provide a valid input text' for empty input", () => {
     expect(snakeCase('')).toBe('Please provide a valid input text');
   });
@@ -150,8 +154,30 @@ describe('#KebabCase', () => {
   it("should return hello-world for 'hello .World'", () => {
     expect(kebabCase('hello .World')).toBe('hello-world');
   });
+  it('only lowercases the first letter of each delimited word', () => {
+    expect(kebabCase('ApiKey-Name')).toBe('apiKey-name');
+  });
   it("should return 'Please provide a valid input text' for empty input", () => {
     expect(kebabCase('')).toBe('Please provide a valid input text');
+  });
+});
+
+describe('#constantCase', () => {
+  it.each([
+    ['hello world', 'HELLO_WORLD'],
+    ['helloWorld', 'HELLO_WORLD'],
+    ['HelloWorld', 'HELLO_WORLD'],
+    ['HELLO_WORLD', 'HELLO_WORLD'],
+    ['--hello..world__', 'HELLO_WORLD'],
+    ['apiKey2name', 'APIKEY_NAME'],
+    ['HTTPServer', 'H_T_T_P_SERVER'],
+    ['---', ''],
+  ])('converts "%s" to "%s"', (input, expected) => {
+    expect(constantCase(input)).toBe(expected);
+  });
+
+  it.each(['', null, undefined])('returns the invalid input message for %j', (input) => {
+    expect(constantCase(input as string)).toBe('Please provide a valid input text');
   });
 });
 

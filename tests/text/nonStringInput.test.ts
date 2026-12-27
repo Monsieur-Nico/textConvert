@@ -3,6 +3,7 @@ import {
   camelCase,
   capitalize,
   clear,
+  constantCase,
   countSentences,
   countWords,
   detectLanguage,
@@ -39,6 +40,7 @@ const INVALID_TEXT = 'Please provide a valid input text';
 const cases: [string, TextFn, unknown][] = [
   ['camelCase', camelCase, INVALID_TEXT],
   ['capitalize', capitalize, INVALID_TEXT],
+  ['constantCase', constantCase, INVALID_TEXT],
   ['kebabCase', kebabCase, INVALID_TEXT],
   ['pascalCase', pascalCase, INVALID_TEXT],
   ['snakeCase', snakeCase, INVALID_TEXT],

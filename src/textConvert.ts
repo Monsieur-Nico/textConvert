@@ -1,6 +1,7 @@
 import {
   camelCase,
   capitalize,
+  constantCase,
   kebabCase,
   pascalCase,
   snakeCase,
@@ -40,6 +41,7 @@ export {
   camelCase,
   capitalize,
   clear,
+  constantCase,
   count,
   countSentences,
   countWords,

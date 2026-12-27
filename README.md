@@ -95,7 +95,7 @@ Reads from the given file, or from stdin if no file is given; always writes to s
 - **`sanitize()` pipeline:** trim, normalize whitespace, redact PII, and escape HTML in one configurable call, composed from the functions above
 - **XSS-safe HTML escaping:** escape/unescape the five HTML special characters per OWASP's XSS Prevention Cheat Sheet, without a dedicated escaping library
 - **CLI:** `npx textconvert redact <file>` sanitizes a file (or stdin) from the command line, no JS required
-- Case conversion: camelCase, PascalCase, snake_case, kebab-case, slugify, capitalize, Title Case
+- Case conversion includes camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, slugify, capitalize, and Title Case. For example, `constantCase('maxRetries')` returns `'MAX_RETRIES'`.
 - Validation: email addresses, URLs, and phone numbers
 - Extraction: pull email addresses, URLs, @mentions, and #hashtags out of a block of text
 - Text analysis: word/letter/sentence/paragraph counting, reading time, readability scoring, palindrome checking, word frequency, etc.
@@ -133,6 +133,7 @@ Reads from the given file, or from stdin if no file is given; always writes to s
 | `pascalCase(text)`                           | Convert to PascalCase                                               |
 | `snakeCase(text)`                            | Convert to snake_case                                               |
 | `kebabCase(text)`                            | Convert to kebab-case                                               |
+| `constantCase(text)`                         | Convert to CONSTANT_CASE                                            |
 | `slugify(text)`                              | Convert to a URL-safe slug                                          |
 | `capitalize(text)`                           | Capitalize only the first letter                                    |
 | `titleCase(text)`                            | Capitalize the first letter of every word                           |
