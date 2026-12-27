@@ -4,7 +4,7 @@ Detailed documentation for every function has moved into per-category files unde
 
 - [**Case Conversion**](api/case-conversion.md) — [camelCase](#camelcase), [pascalCase](#pascalcase), [snakeCase](#snakecase), [kebabCase](#kebabcase), [slugify](#slugify), [capitalize](#capitalize), [titleCase](#titlecase)
 - [**Validation**](api/validation.md) — [isEmail](#isemail), [isUrl](#isurl), [isPhoneNumber](#isphonenumber)
-- [**Extraction**](api/extraction.md) — [extractEmails](#extractemails), [extractUrls](#extracturls), [extractMentions](#extractmentions), [extractHashtags](#extracthashtags)
+- [**Extraction**](api/extraction.md) — [extractEmails](#extractemails), [extractPhoneNumbers](#extractphonenumbers), [extractUrls](#extracturls), [extractMentions](#extractmentions), [extractHashtags](#extracthashtags)
 - [**Security**](api/security.md) — [redact](#redact), [scan](#scan), [maskText](#masktext), [escapeHtml](#escapehtml), [unescapeHtml](#unescapehtml), [sanitize](#sanitize)
 - [**Text Analysis**](api/text-analysis.md) — [clear](#clear), [count](#count), [countWords](#countwords), [countSentences](#countsentences), [getTextStats](#gettextstats), [isPalindrome](#ispalindrome), [reverse](#reverse), [spread](#spread), [truncate](#truncate), [wordFrequency](#wordfrequency)
 - [**Language**](api/language.md) — [detectLanguage](#detectlanguage)
@@ -68,6 +68,10 @@ Full docs: [docs/api/validation.md#isphonenumber](api/validation.md#isphonenumbe
 ### extractEmails
 
 Full docs: [docs/api/extraction.md#extractemails](api/extraction.md#extractemails)
+
+### extractPhoneNumbers
+
+Full docs: [docs/api/extraction.md#extractphonenumbers](api/extraction.md#extractphonenumbers)
 
 ### extractUrls
 
