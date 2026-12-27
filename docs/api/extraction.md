@@ -1,14 +1,15 @@
 # Extraction
 
-`extractEmails`, `extractUrls`, `extractMentions`, `extractHashtags`.
+`extractEmails`, `extractPhoneNumbers`, `extractUrls`, `extractMentions`, `extractHashtags`.
 
-All four functions find candidate substrings in free-form text with a single linear pass (no regex backtracking risk — see each function's notes below). `extractEmails`/`extractUrls` validate every candidate with `isEmail`/`isUrl` before including it, so results are exactly the substrings that would independently pass validation — see [validation.md](validation.md) for the exact rules those two apply. `extractMentions`/`extractHashtags` don't have a separate validator to check against; their character-class scan already guarantees a correctly-shaped result on its own.
+These functions scan free-form text for matches. Email, phone number, and URL candidates must pass the corresponding [validator](validation.md). Mentions and hashtags are matched directly by their character rules.
 
 ---
 
 ## Table of Contents
 
 - [extractEmails](#extractemails)
+- [extractPhoneNumbers](#extractphonenumbers)
 - [extractUrls](#extracturls)
 - [extractMentions](#extractmentions)
 - [extractHashtags](#extracthashtags)
@@ -44,6 +45,36 @@ extractEmails('Contact us at hello@example.com or support@example.org for help.'
 - Strips trailing sentence punctuation (e.g. a period right after the domain) before validating.
 - Since every candidate is independently validated with `isEmail`, all of `isEmail`'s rejection rules apply here too — non-ASCII addresses, consecutive dots, and over-length local parts/domains are all silently skipped rather than causing an error.
 - Does not de-duplicate — the same address appearing twice in the input appears twice in the result, in order.
+
+---
+
+## extractPhoneNumbers
+
+Extracts phone numbers using the same detector as the `'phone'` option in [`scan` and `redact`](security.md).
+
+**Parameters:**
+
+- `text: string` — The text to search for phone numbers.
+
+**Returns:**
+
+- `string[]` — Phone numbers in their original order and format, including repeated matches.
+
+**Example:**
+
+```js
+import { extractPhoneNumbers } from 'textconvert';
+
+extractPhoneNumbers('Call 555-123-4567 or +1-202-555-0173.');
+// ['555-123-4567', '+1-202-555-0173']
+```
+
+**Edge Cases:**
+
+- Empty input, non-string values, and text with no matches return `[]`.
+- [`isPhoneNumber`](validation.md#isphonenumber) checks the format only. Numbers need 7–15 digits with a leading `+` or 10–15 digits without one.
+- A period at the end of a sentence is removed. Dots within the number are preserved.
+- Spaces can occur inside a number, so two numbers separated only by spaces are treated as one candidate. Use a comma or a word to separate them.
 
 ---
 

@@ -1,5 +1,5 @@
 import { findPrefixedTokens, stripTrailing, trailingPunctuationChars } from './internal/scan';
-import { findEmailMatches } from './internal/detectors';
+import { findEmailMatches, findPhoneNumberMatches } from './internal/detectors';
 import { isUrl } from './validation/url';
 
 // Characters that end a URL candidate: whitespace and the delimiters
@@ -27,6 +27,22 @@ export function extractEmails(text: string): string[] {
   if (!text) return [];
 
   return findEmailMatches(text).map((match) => match.value);
+}
+
+/**
+ * Extracts phone numbers using the same detector as `scan` and `redact`.
+ * Matches retain their original formatting and may occur more than once.
+ *
+ * @param text Text to search for phone numbers.
+ * @returns The matched phone numbers in the order they appear, or an empty array if none match.
+ * @example
+ * extractPhoneNumbers('Call 555-123-4567 or +1-202-555-0173');
+ * // ['555-123-4567', '+1-202-555-0173']
+ */
+export function extractPhoneNumbers(text: string): string[] {
+  if (typeof text !== 'string' || !text) return [];
+
+  return findPhoneNumberMatches(text).map((match) => match.value);
 }
 
 /**

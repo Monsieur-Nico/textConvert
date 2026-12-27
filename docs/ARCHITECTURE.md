@@ -38,7 +38,7 @@ textConvert/
       redact.ts          # PII/secret detection and masking (built on mask.ts)
       scan.ts            # PII/secret detection as structured matches (same detection logic as redact.ts, non-destructive)
       sanitize.ts        # Configurable trim/normalize/redact/escape pipeline (composition, not new logic)
-      extract.ts          # Email/URL extraction from free-form text
+      extract.ts         # Email, phone number, URL, mention, and hashtag extraction
     numbers/
       numbersToWords.ts # Number to words conversion
       wordsToNumber.ts  # Reverse of numbersToWords.ts
@@ -79,7 +79,7 @@ textConvert/
 - **text/redact.ts**: Detect and mask PII (email, phone, credit card, public IPv4) and secrets (API keys, JWTs) in free-form text.
 - **text/scan.ts**: Same PII/secret detection as `redact.ts` (built on the same shared `text/internal/detectors.ts` logic), returning structured `{ type, value, start, end }` matches instead of masking them.
 - **text/sanitize.ts**: A configurable `trim`/`normalizeWhitespace`/`redactPII`/`escapeHtml` pipeline in a fixed step order — composition of the functions above, not new detection logic.
-- **text/extract.ts**: Find every email/URL embedded in a block of text.
+- **text/extract.ts**: Extract email addresses, phone numbers, URLs, mentions, and hashtags from free-form text.
 - **numbers/numbersToWords.ts**: Convert numbers to English words.
 - **numbers/wordsToNumber.ts**: Parse English number-words back into a number — the reverse of `numbersToWords.ts`, reusing its word lists.
 - **numbers/ordinal.ts**: Get a non-negative integer's ordinal suffix form (`21` -> `'21st'`).

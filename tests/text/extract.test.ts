@@ -3,6 +3,7 @@ import {
   extractEmails,
   extractHashtags,
   extractMentions,
+  extractPhoneNumbers,
   extractUrls,
 } from '../../src/textConvert';
 
@@ -38,6 +39,30 @@ describe('#extractEmails', () => {
 
   it('should return an empty array for empty input', () => {
     expect(extractEmails('')).toEqual([]);
+  });
+});
+
+describe('#extractPhoneNumbers', () => {
+  it('should preserve formatting and order across local and international numbers', () => {
+    expect(extractPhoneNumbers('Call 555-123-4567 or +1-202-555-0173')).toEqual([
+      '555-123-4567',
+      '+1-202-555-0173',
+    ]);
+  });
+
+  it('should keep repeated numbers and internal dots but strip a final period', () => {
+    expect(extractPhoneNumbers('Try 202.555.0173, then 202.555.0173.')).toEqual([
+      '202.555.0173',
+      '202.555.0173',
+    ]);
+  });
+
+  it('should skip short local numbers and keep valid matches in the same text', () => {
+    expect(extractPhoneNumbers('Call 5550173 or (202) 555 0173.')).toEqual(['(202) 555 0173']);
+  });
+
+  it.each(['', 'No phone numbers here.', null, undefined])('should return [] for %j', (text) => {
+    expect(extractPhoneNumbers(text as string)).toEqual([]);
   });
 });
 

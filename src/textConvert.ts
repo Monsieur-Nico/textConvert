@@ -12,7 +12,13 @@ import { getTextStats, type TextStatistics } from './text/analysis/statistics';
 import { wordFrequency } from './text/analysis/wordFrequency';
 import { clear } from './text/clear';
 import { count, countSentences, countWords } from './text/count';
-import { extractEmails, extractHashtags, extractMentions, extractUrls } from './text/extract';
+import {
+  extractEmails,
+  extractHashtags,
+  extractMentions,
+  extractPhoneNumbers,
+  extractUrls,
+} from './text/extract';
 import { escapeHtml, unescapeHtml } from './text/html';
 import { isPalindrome } from './text/isPalindrome';
 import { maskText } from './text/mask';
@@ -48,6 +54,7 @@ export {
   extractEmails,
   extractHashtags,
   extractMentions,
+  extractPhoneNumbers,
   extractUrls,
   formatNumber,
   type FormatNumberOptions,
