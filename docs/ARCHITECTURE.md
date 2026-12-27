@@ -22,7 +22,7 @@ textConvert/
         scan.ts          # Shared linear-scan helpers (not publicly exported) used by extract.ts and redact.ts
         detectors.ts     # Shared, position-aware PII/secret detection logic (not publicly exported) used by redact.ts, extract.ts, and scan.ts
         graphemes.ts     # Shared grapheme-cluster splitting via Intl.Segmenter (not publicly exported) used by reverse.ts and truncate.ts
-      conventions.ts    # Case conversion functions (camelCase, snakeCase, capitalize, titleCase, ...)
+      conventions.ts    # Case conversion functions (camelCase, snakeCase, constantCase, capitalize, titleCase, ...)
       slugify.ts        # URL-safe slug generation
       clear.ts          # Punctuation removal
       count.ts          # Counting utilities (words, sentences, letters)
@@ -63,7 +63,7 @@ textConvert/
 - **text/analysis/**: Text statistics, language detection, word-frequency counting, and related analysis tools.
 - **text/validation/**: Validation functions (email, URL, phone number).
 - **text/internal/**: Shared logic used by more than one public function but not exported from the package itself — the linear-scan helpers (`scan.ts`), the position-aware PII/secret detection logic (`detectors.ts`) behind `extract.ts`, `redact.ts`, and `scan.ts` (the public one), and the grapheme-cluster splitting (`graphemes.ts`) behind `reverse.ts` and `truncate.ts`.
-- **text/conventions.ts**: Case conversion (camelCase, PascalCase, snake_case, kebab-case, capitalize, titleCase).
+- **text/conventions.ts**: Case conversion (camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE, capitalize, titleCase).
 - **text/slugify.ts**: URL-safe slug generation with Unicode accent normalization.
 - **text/clear.ts**: Remove punctuation and clean text.
 - **text/count.ts**: Count words, sentences, and letters.

@@ -17,23 +17,26 @@ export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-/**
- * Splits text into words the same way snakeCase/kebabCase already did, then
- * joins them back together with the given delimiter, lowercasing the first
- * letter of each word.
- */
-function toDelimiterCase(text: string, delimiter: string): string {
-  // Make an array of words after splitting them depending on the input case
-  const wordsArray: string[] = values.nonAlphaTest.test(text)
+function lowercaseFirst(word: string): string {
+  return word.charAt(0).toLowerCase() + word.slice(1);
+}
+
+function toDelimiterCase(
+  text: string,
+  delimiter: string,
+  transformWord: (word: string) => string = lowercaseFirst,
+): string {
+  if (typeof text !== 'string' || !text) return 'Please provide a valid input text';
+
+  // Split on uppercase letters only when the input has no separators.
+  const words = values.nonAlphaTest.test(text)
     ? text.split(values.nonAlphabetic)
     : text.split(values.upperCaseKeepLetter);
 
-  // Filter the words to 1 letter minimum length and convert the words to lowerCase
-  const caseArray: string[] = wordsArray
-    .filter((word: string) => word.length > 0)
-    .map((word: string) => word.charAt(0).toLowerCase() + word.slice(1));
-
-  return caseArray.join(delimiter);
+  return words
+    .filter((word) => word.length > 0)
+    .map(transformWord)
+    .join(delimiter);
 }
 
 /**
@@ -97,9 +100,6 @@ export function pascalCase(text: string): string {
  * snakeCase('hello world'); // 'hello_world'
  */
 export function snakeCase(text: string): string {
-  // Make sure there's an input
-  if (typeof text !== 'string' || !text) return 'Please provide a valid input text';
-
   return toDelimiterCase(text, '_');
 }
 
@@ -111,10 +111,18 @@ export function snakeCase(text: string): string {
  * kebabCase('hello world'); // 'hello-world'
  */
 export function kebabCase(text: string): string {
-  // Make sure there's an input
-  if (typeof text !== 'string' || !text) return 'Please provide a valid input text';
-
   return toDelimiterCase(text, '-');
+}
+
+/**
+ * Splits text into words like {@link snakeCase} and uppercases each word.
+ * @param text The text to convert.
+ * @returns Uppercase words joined by underscores, or an error message for empty or non-string input.
+ * @example
+ * constantCase('helloWorld'); // 'HELLO_WORLD'
+ */
+export function constantCase(text: string): string {
+  return toDelimiterCase(text, '_', (word) => word.toUpperCase());
 }
 
 /**
