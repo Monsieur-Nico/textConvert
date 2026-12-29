@@ -63,7 +63,7 @@ textConvert/
 - **text/analysis/**: Text statistics, language detection, word-frequency counting, and related analysis tools.
 - **text/validation/**: Validation functions (email, URL, phone number).
 - **text/internal/**: Shared logic used by more than one public function but not exported from the package itself — the linear-scan helpers (`scan.ts`), the position-aware PII/secret detection logic (`detectors.ts`) behind `extract.ts`, `redact.ts`, and `scan.ts` (the public one), and the grapheme-cluster splitting (`graphemes.ts`) behind `reverse.ts` and `truncate.ts`.
-- **text/conventions.ts**: Case conversion (camelCase, PascalCase, snake_case, kebab-case, capitalize, titleCase).
+- **text/conventions.ts**: Case conversion (camelCase, PascalCase, snake_case, kebab-case, capitalize, titleCase, sentenceCase).
 - **text/slugify.ts**: URL-safe slug generation with Unicode accent normalization.
 - **text/clear.ts**: Remove punctuation and clean text.
 - **text/count.ts**: Count words, sentences, and letters.

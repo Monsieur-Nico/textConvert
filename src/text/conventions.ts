@@ -137,3 +137,19 @@ export function titleCase(text: string): string {
 
   return text.replace(/[A-Za-z]+/g, (word) => capitalize(word));
 }
+
+/**
+ * Uppercases the first character of the input and lowercases the rest.
+ * @param text A string to convert to sentence case.
+ * @returns The converted string or an error message for empty or non-string input.
+ * @example
+ * sentenceCase('HELLO world'); // 'Hello world'
+ */
+export function sentenceCase(text: string): string {
+  if (typeof text !== 'string' || !text) return 'Please provide a valid input text';
+
+  const [first] = text;
+  // Lowercase in context for Greek final sigma. The first code point can
+  // expand when lowercased (İ becomes i plus a combining dot).
+  return first.toUpperCase() + text.toLowerCase().slice(first.toLowerCase().length);
+}
