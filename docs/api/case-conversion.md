@@ -1,6 +1,6 @@
 # Case Conversion
 
-`camelCase`, `pascalCase`, `snakeCase`, `kebabCase`, `slugify`, `capitalize`, `titleCase`.
+`camelCase`, `pascalCase`, `snakeCase`, `kebabCase`, `slugify`, `capitalize`, `titleCase`, `sentenceCase`.
 
 ---
 
@@ -13,6 +13,7 @@
 - [slugify](#slugify)
 - [capitalize](#capitalize)
 - [titleCase](#titlecase)
+- [sentenceCase](#sentencecase)
 
 ---
 
@@ -227,3 +228,30 @@ titleCase('hello-world_example'); // 'Hello-World_Example'
 - Returns an error message for empty or non-string input.
 - Digits and separators (spaces, dashes, underscores, etc.) are left untouched — only letter runs are capitalized.
 - A word is any maximal run of letters, so a character like an apostrophe inside a word (`it's`) starts a new "word" on the other side of it (`It'S`), since apostrophes aren't letters.
+
+---
+
+## sentenceCase
+
+Uppercases the first character of the entire input and lowercases the rest, including any words after a period.
+
+**Parameters:**
+
+- `text: string` — The input string.
+
+**Returns:**
+
+- `string` — The text in sentence case.
+
+**Example:**
+
+```js
+import { sentenceCase } from 'textconvert';
+
+sentenceCase('the quick BROWN fox'); // 'The quick brown fox'
+```
+
+**Edge Cases:**
+
+- Leading spaces, digits and punctuation count as the first character, so `' HELLO'` becomes `' hello'`.
+- Empty or non-string input returns `'Please provide a valid input text'`.

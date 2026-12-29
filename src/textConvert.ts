@@ -3,6 +3,7 @@ import {
   capitalize,
   kebabCase,
   pascalCase,
+  sentenceCase,
   snakeCase,
   titleCase,
 } from './text/conventions';
@@ -78,6 +79,7 @@ export {
   scan,
   type ScanMatch,
   type ScanOptions,
+  sentenceCase,
   slugify,
   snakeCase,
   spread,

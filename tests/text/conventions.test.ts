@@ -4,6 +4,7 @@ import {
   capitalize,
   kebabCase,
   pascalCase,
+  sentenceCase,
   snakeCase,
   titleCase,
 } from '../../src/textConvert';
@@ -170,6 +171,24 @@ describe('#capitalize', () => {
   });
   it("should return 'Please provide a valid input text' for empty input", () => {
     expect(capitalize('')).toBe('Please provide a valid input text');
+  });
+});
+
+describe('#sentenceCase', () => {
+  it.each([
+    ['HELLO world', 'Hello world'],
+    ['the quick BROWN fox', 'The quick brown fox'],
+    ['a', 'A'],
+    ['  HELLO! HOW are YOU?', '  hello! how are you?'],
+    ['𐐨ABC', '𐐀abc'],
+    ['İSTANBUL', 'İstanbul'],
+    ['ΟΣ', 'Ος'],
+  ])('should convert "%s" to "%s"', (input, expected) => {
+    expect(sentenceCase(input)).toBe(expected);
+  });
+
+  it.each(['', null, undefined])('should return the invalid-input message for %s', (input) => {
+    expect(sentenceCase(input as string)).toBe('Please provide a valid input text');
   });
 });
 

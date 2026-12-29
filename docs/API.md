@@ -2,7 +2,7 @@
 
 Detailed documentation for every function has moved into per-category files under [docs/api/](api/). This page stays in place as a stable index — every anchor below (`docs/API.md#redact`, etc.) still resolves, it just points you one click further to the full spec, parameters, examples, and edge cases.
 
-- [**Case Conversion**](api/case-conversion.md) — [camelCase](#camelcase), [pascalCase](#pascalcase), [snakeCase](#snakecase), [kebabCase](#kebabcase), [slugify](#slugify), [capitalize](#capitalize), [titleCase](#titlecase)
+- [**Case Conversion**](api/case-conversion.md) — [camelCase](#camelcase), [pascalCase](#pascalcase), [snakeCase](#snakecase), [kebabCase](#kebabcase), [slugify](#slugify), [capitalize](#capitalize), [titleCase](#titlecase), [sentenceCase](#sentencecase)
 - [**Validation**](api/validation.md) — [isEmail](#isemail), [isUrl](#isurl), [isPhoneNumber](#isphonenumber)
 - [**Extraction**](api/extraction.md) — [extractEmails](#extractemails), [extractUrls](#extracturls), [extractMentions](#extractmentions), [extractHashtags](#extracthashtags)
 - [**Security**](api/security.md) — [redact](#redact), [scan](#scan), [maskText](#masktext), [escapeHtml](#escapehtml), [unescapeHtml](#unescapehtml), [sanitize](#sanitize)
@@ -44,6 +44,10 @@ Full docs: [docs/api/case-conversion.md#capitalize](api/case-conversion.md#capit
 ### titleCase
 
 Full docs: [docs/api/case-conversion.md#titlecase](api/case-conversion.md#titlecase)
+
+### sentenceCase
+
+Full docs: [docs/api/case-conversion.md#sentencecase](api/case-conversion.md#sentencecase)
 
 ---
 
