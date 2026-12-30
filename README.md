@@ -161,10 +161,10 @@ Reads from the given file, or from stdin if no file is given; always writes to s
 | `removeDiacritics(text)`                     | Strip accents from accented characters                              |
 | `normalizeWhitespace(text)`                  | Collapse whitespace runs into a single space                        |
 | `normalizeLineEndings(text)`                 | Normalize CRLF/CR line endings to LF                                |
-| `isValidJson(text)`                          | Validate JSON syntax                                                |
 | `isEmail(text)`                              | Validate an email address                                           |
 | `isUrl(text)`                                | Validate a URL                                                      |
 | `isPhoneNumber(text)`                        | Validate a phone number                                             |
+| `isValidJson(text)`                          | Validate JSON syntax                                                |
 | `extractEmails(text)`                        | Extract all email addresses found in a block of text                |
 | `extractUrls(text)`                          | Extract all URLs found in a block of text                           |
 | `extractMentions(text)`                      | Extract all @mentions found in a block of text                      |
@@ -180,7 +180,7 @@ See [docs/API.md](docs/API.md) for full parameter, return type, and edge-case de
 ## Quick Examples
 
 ```js
-import { redact, camelCase, count, isEmail, isUrl, isPhoneNumber } from 'textconvert';
+import { redact, camelCase, count, isEmail, isUrl, isPhoneNumber, isValidJson } from 'textconvert';
 
 redact('Contact me at jordan@example.com or 555-123-4567');
 // 'Contact me at jo**************** or 55**********'
@@ -189,6 +189,7 @@ count('Hello, world!'); // 10
 isEmail('user@example.com'); // true
 isUrl('https://example.com/path?query=123'); // true
 isPhoneNumber('+1-202-555-0173'); // true
+isValidJson('{"a":1}'); // true
 ```
 
 See [docs/API.md](docs/API.md) for a usage example, parameters, and edge cases for every function.
