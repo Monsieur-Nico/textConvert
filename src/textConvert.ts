@@ -25,8 +25,9 @@ import { sanitize, type SanitizeOptions } from './text/sanitize';
 import { scan, type ScanMatch, type ScanOptions } from './text/scan';
 import { spread } from './text/spread';
 import { isEmail } from './text/validation/email';
-import { isPhoneNumber } from './text/validation/phoneNumber';
 import { isUrl } from './text/validation/url';
+import { isPhoneNumber } from './text/validation/phoneNumber';
+import { isValidJson } from './text/validation/json';
 import { formatNumber, type FormatNumberOptions } from './numbers/formatNumber';
 import { numbersToWords } from './numbers/numbersToWords';
 import { ordinal } from './numbers/ordinal';
@@ -56,6 +57,7 @@ export {
   isPalindrome,
   isPhoneNumber,
   isUrl,
+  isValidJson,
   kebabCase,
   Language,
   type LanguageDetectionResult,

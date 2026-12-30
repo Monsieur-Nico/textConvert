@@ -96,7 +96,7 @@ Reads from the given file, or from stdin if no file is given; always writes to s
 - **XSS-safe HTML escaping:** escape/unescape the five HTML special characters per OWASP's XSS Prevention Cheat Sheet, without a dedicated escaping library
 - **CLI:** `npx textconvert redact <file>` sanitizes a file (or stdin) from the command line, no JS required
 - Case conversion: camelCase, PascalCase, snake_case, kebab-case, slugify, capitalize, Title Case
-- Validation: email addresses, URLs, and phone numbers
+- Validation: email addresses, URLs, phone numbers, and JSON syntax
 - Extraction: pull email addresses, URLs, @mentions, and #hashtags out of a block of text
 - Text analysis: word/letter/sentence/paragraph counting, reading time, readability scoring, palindrome checking, word frequency, etc.
 - Text utilities: truncate with word-boundary awareness
@@ -164,6 +164,7 @@ Reads from the given file, or from stdin if no file is given; always writes to s
 | `isEmail(text)`                              | Validate an email address                                           |
 | `isUrl(text)`                                | Validate a URL                                                      |
 | `isPhoneNumber(text)`                        | Validate a phone number                                             |
+| `isValidJson(text)`                          | Validate JSON syntax                                                |
 | `extractEmails(text)`                        | Extract all email addresses found in a block of text                |
 | `extractUrls(text)`                          | Extract all URLs found in a block of text                           |
 | `extractMentions(text)`                      | Extract all @mentions found in a block of text                      |
@@ -179,7 +180,7 @@ See [docs/API.md](docs/API.md) for full parameter, return type, and edge-case de
 ## Quick Examples
 
 ```js
-import { redact, camelCase, count, isEmail, isUrl, isPhoneNumber } from 'textconvert';
+import { redact, camelCase, count, isEmail, isUrl, isPhoneNumber, isValidJson } from 'textconvert';
 
 redact('Contact me at jordan@example.com or 555-123-4567');
 // 'Contact me at jo**************** or 55**********'
@@ -188,6 +189,7 @@ count('Hello, world!'); // 10
 isEmail('user@example.com'); // true
 isUrl('https://example.com/path?query=123'); // true
 isPhoneNumber('+1-202-555-0173'); // true
+isValidJson('{"a":1}'); // true
 ```
 
 See [docs/API.md](docs/API.md) for a usage example, parameters, and edge cases for every function.
